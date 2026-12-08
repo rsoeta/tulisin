@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export NODE_ENV=production
+    - /bin/bash deploy.sh

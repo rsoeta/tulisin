@@ -1,0 +1,50 @@
+name: Deploy Tulisin to cPanel
+on:
+  push:
+    branches: [main]  # ganti ke master kalau branch-mu master
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Buat .env dari Secrets
+        run: |
+          cat > .env << 'EOF'
+          DATABASE_URL="${{ secrets.DATABASE_URL }}"
+          NEXTAUTH_SECRET="${{ secrets.NEXTAUTH_SECRET }}"
+          NEXTAUTH_URL="${{ vars.NEXTAUTH_URL }}"
+          GOOGLE_CLIENT_ID="${{ secrets.GOOGLE_CLIENT_ID }}"
+          GOOGLE_CLIENT_SECRET="${{ secrets.GOOGLE_CLIENT_SECRET }}"
+          TURNSTILE_SECRET_KEY="${{ secrets.TURNSTILE_SECRET_KEY }}"
+          TURNSTILE_ENABLED="${{ vars.TURNSTILE_ENABLED }}"
+          EOF
+
+      - name: Install & Build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy ke cPanel via rsync
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p ${{ secrets.SSH_PORT }} -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+          REMOTE="${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/stuw8183/public_html/repositories/tulisin"
+          # Hapus .next lama biar tidak ada file sisa
+          ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "rm -rf /home/stuw8183/public_html/repositories/tulisin/.next"
+          # Kirim hasil build + file pendukung
+          rsync -avz -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" .next/ $REMOTE/.next/
+          rsync -avz -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" public/ $REMOTE/public/
+          rsync -avz -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" package.json next.config.ts server.js $REMOTE/
+          rsync -avz -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" prisma/ $REMOTE/prisma/
+          # Restart Node App cPanel
+          ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd /home/stuw8183/public_html/repositories/tulisin && mkdir -p tmp && touch tmp/restart.txt && ls -lh .next/BUILD_ID"

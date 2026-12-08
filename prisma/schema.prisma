@@ -1,0 +1,152 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider     = "mysql"
+  url          = env("DATABASE_URL")
+  relationMode = "prisma"
+}
+
+model User {
+  id            String    @id @default(cuid()) @db.VarChar(64)
+  name          String?   @db.VarChar(191)
+  email         String?   @unique @db.VarChar(191)
+  emailVerified DateTime? @map("email_verified")
+  image         String?   @db.Text
+  passwordHash  String?   @map("password_hash") @db.VarChar(255)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+
+  accounts Account[]
+  sessions Session[]
+  ideas    Idea[]
+  drafts   Draft[]
+  results  Result[]
+  settings UserSettings?
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid()) @db.VarChar(64)
+  userId            String  @map("user_id") @db.VarChar(64)
+  type              String  @db.VarChar(64)
+  provider          String  @db.VarChar(64)
+  providerAccountId String  @map("provider_account_id") @db.VarChar(191)
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String? @db.VarChar(64)
+  scope             String? @db.Text
+  id_token          String? @db.Text
+  session_state     String? @db.Text
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid()) @db.VarChar(64)
+  sessionToken String   @unique @map("session_token") @db.VarChar(191)
+  userId       String   @map("user_id") @db.VarChar(64)
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String   @db.VarChar(191)
+  token      String   @db.VarChar(191)
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model Idea {
+  id             String   @id @db.VarChar(64)
+  userId         String   @default("local") @map("user_id") @db.VarChar(64)
+  title          String   @db.VarChar(500)
+  tagsJson       String?  @map("tags_json") @db.LongText
+  status         String   @default("Ide") @db.VarChar(64)
+  score          Int?
+  badge          String?  @db.VarChar(100)
+  tone           Int      @default(50)
+  answersJson    String?  @map("answers_json") @db.LongText
+  generatedStyle String?  @map("generated_style") @db.VarChar(100)
+  createdAt      DateTime @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, updatedAt], map: "idx_ideas_user_updated")
+  @@map("tulisin_ideas")
+}
+
+model Draft {
+  id            String   @id @db.VarChar(64)
+  userId        String   @default("local") @map("user_id") @db.VarChar(64)
+  ideaId        String?  @map("idea_id") @db.VarChar(64)
+  title         String   @db.VarChar(500)
+  content       String   @db.LongText
+  style         String?  @db.VarChar(100)
+  wordCount     Int      @default(0) @map("word_count")
+  scoreJson     String?  @map("score_json") @db.LongText
+  repurposeJson String?  @map("repurpose_json") @db.LongText
+  createdAt     DateTime @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, updatedAt], map: "idx_drafts_user_updated")
+  @@index([ideaId], map: "idx_drafts_idea_id")
+  @@map("tulisin_drafts")
+}
+
+model Result {
+  id        String   @id @db.VarChar(64)
+  userId    String   @default("local") @map("user_id") @db.VarChar(64)
+  link      String   @db.VarChar(1000)
+  likes     Int      @default(0)
+  comments  Int      @default(0)
+  note      String?  @db.Text
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, updatedAt], map: "idx_results_user_updated")
+  @@map("tulisin_results")
+}
+
+model UserSettings {
+  id             String   @id @default(cuid()) @db.VarChar(64)
+  userId         String   @unique @map("user_id") @db.VarChar(64)
+  displayFont    String   @default("Fraunces") @map("display_font") @db.VarChar(80)
+  bodyFont       String   @default("Inter") @map("body_font") @db.VarChar(80)
+  editorFont     String   @default("Newsreader") @map("editor_font") @db.VarChar(80)
+  monoFont       String   @default("IBM Plex Mono") @map("mono_font") @db.VarChar(80)
+  quoteFont      String   @default("Instrument Serif") @map("quote_font") @db.VarChar(80)
+  editorFontSize Int      @default(18) @map("editor_font_size")
+  bodyFontSize   Int      @default(14) @map("body_font_size")
+  lineHeight     Float    @default(1.75) @map("line_height")
+  displayItalic  Boolean  @default(false) @map("display_italic")
+  theme          String   @default("light") @db.VarChar(16)
+  accentColor    String   @default("black") @map("accent_color") @db.VarChar(32)
+  motionLevel    String   @default("full") @map("motion_level") @db.VarChar(16)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}

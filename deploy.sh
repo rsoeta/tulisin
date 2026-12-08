@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 echo "=== Deploy Tulisin $(date) ==="
-cd $HOME/tulisin
+cd $HOME/public_html/repositories/tulisin
 git pull origin main
 npm install --omit=dev
 npx prisma generate

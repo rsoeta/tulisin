@@ -7,10 +7,10 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 1
+      - name: Checkout repository (SHA-256)
+        run: |
+          rm -rf ./* ./.[!.]* ./..?* 2>/dev/null || true
+          git clone --depth 1 --branch main "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
 
       - name: Setup Node 24
         uses: actions/setup-node@v4
@@ -26,6 +26,7 @@ jobs:
           NEXTAUTH_URL="${{ vars.NEXTAUTH_URL }}"
           GOOGLE_CLIENT_ID="${{ secrets.GOOGLE_CLIENT_ID }}"
           GOOGLE_CLIENT_SECRET="${{ secrets.GOOGLE_CLIENT_SECRET }}"
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY="${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY || secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}"
           TURNSTILE_SECRET_KEY="${{ secrets.TURNSTILE_SECRET_KEY }}"
           TURNSTILE_ENABLED="${{ vars.TURNSTILE_ENABLED }}"
           EOF
@@ -38,7 +39,7 @@ jobs:
       - name: Deploy ke cPanel via rsync
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -p ${{ secrets.SSH_PORT }} -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
           REMOTE="${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/stuw8183/public_html/repositories/tulisin"
@@ -46,7 +47,7 @@ jobs:
           ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "rm -rf /home/stuw8183/public_html/repositories/tulisin/.next"
           # Kirim hasil build + file pendukung
           rsync -avz -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" .next/ $REMOTE/.next/
-          rsync -avz -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" public/ $REMOTE/public/
+          if [ -d public ]; then rsync -avz -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" public/ $REMOTE/public/; fi
           rsync -avz -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" package.json next.config.ts server.js $REMOTE/
           rsync -avz -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" prisma/ $REMOTE/prisma/
           # Restart Node App cPanel

@@ -50,7 +50,7 @@ jobs:
           SCP_OPTS="-P $REMOTE_PORT -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no"
           ssh $SSH_OPTS $REMOTE_USER@$REMOTE_HOST "rm -rf $REMOTE_PATH/.next"
           scp $SCP_OPTS -r .next $REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/
-          scp $SCP_OPTS -r public $REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/
+          if [ -d public ]; then scp $SCP_OPTS -r public $REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/; else echo "skip public (tidak ada)"; fi
           scp $SCP_OPTS package.json next.config.ts server.js $REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/
-          scp $SCP_OPTS -r prisma $REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/
+          if [ -d prisma ]; then scp $SCP_OPTS -r prisma $REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/; else echo "skip prisma (tidak ada)"; fi
           ssh $SSH_OPTS $REMOTE_USER@$REMOTE_HOST "cd $REMOTE_PATH && mkdir -p tmp && touch tmp/restart.txt && ls -lh .next/BUILD_ID"

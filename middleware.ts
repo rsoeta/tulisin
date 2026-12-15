@@ -10,8 +10,9 @@ const PUBLIC_PATHS = new Set([
   '/',
   '/login',
   '/register',
-  '/icon.svg',
   '/favicon.ico',
+  '/og-image.png',
+  '/apple-touch-icon.png',
 ]);
 
 export default auth((req) => {
@@ -57,5 +58,7 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ['/((?!api/auth|_next/static|_next/image).*)'],
+  matcher: [
+    '/((?!api/auth|_next/static|_next/image|og-image\\.png|apple-touch-icon\\.png|favicon\\.ico).*)',
+  ],
 };

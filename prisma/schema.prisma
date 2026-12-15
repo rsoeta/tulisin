@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider     = "mysql"
+  provider     = "postgresql"
   url          = env("DATABASE_URL")
+  directUrl    = env("DIRECT_URL")
   relationMode = "prisma"
 }
 
@@ -15,8 +16,8 @@ model User {
   emailVerified DateTime? @map("email_verified")
   image         String?   @db.Text
   passwordHash  String?   @map("password_hash") @db.VarChar(255)
-  createdAt     DateTime  @default(now()) @map("created_at") @db.DateTime(0)
-  updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   accounts Account[]
   sessions Session[]
@@ -74,15 +75,15 @@ model Idea {
   id             String   @id @db.VarChar(64)
   userId         String   @default("local") @map("user_id") @db.VarChar(64)
   title          String   @db.VarChar(500)
-  tagsJson       String?  @map("tags_json") @db.LongText
+  tagsJson       String?  @map("tags_json") @db.Text
   status         String   @default("Ide") @db.VarChar(64)
   score          Int?
   badge          String?  @db.VarChar(100)
   tone           Int      @default(50)
-  answersJson    String?  @map("answers_json") @db.LongText
+  answersJson    String?  @map("answers_json") @db.Text
   generatedStyle String?  @map("generated_style") @db.VarChar(100)
-  createdAt      DateTime @default(now()) @map("created_at") @db.DateTime(0)
-  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -96,13 +97,13 @@ model Draft {
   userId        String   @default("local") @map("user_id") @db.VarChar(64)
   ideaId        String?  @map("idea_id") @db.VarChar(64)
   title         String   @db.VarChar(500)
-  content       String   @db.LongText
+  content       String   @db.Text
   style         String?  @db.VarChar(100)
   wordCount     Int      @default(0) @map("word_count")
-  scoreJson     String?  @map("score_json") @db.LongText
-  repurposeJson String?  @map("repurpose_json") @db.LongText
-  createdAt     DateTime @default(now()) @map("created_at") @db.DateTime(0)
-  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+  scoreJson     String?  @map("score_json") @db.Text
+  repurposeJson String?  @map("repurpose_json") @db.Text
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -119,8 +120,8 @@ model Result {
   likes     Int      @default(0)
   comments  Int      @default(0)
   note      String?  @db.Text
-  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
-  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -144,7 +145,7 @@ model UserSettings {
   theme          String   @default("light") @db.VarChar(16)
   accentColor    String   @default("black") @map("accent_color") @db.VarChar(32)
   motionLevel    String   @default("full") @map("motion_level") @db.VarChar(16)
-  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

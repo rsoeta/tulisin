@@ -60,7 +60,7 @@ export function DraftCard({
               }
             : { duration: 0.15 }
       }
-      className="noria-card noria-card-hover flex flex-col justify-between gap-3 p-4"
+      className="noria-card noria-card-hover flex flex-col justify-between gap-2 p-3 sm:gap-3 sm:p-4"
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -77,16 +77,16 @@ export function DraftCard({
           </div>
         </div>
 
-        <h3 className="font-display mt-2.5 text-[15px] font-semibold leading-snug text-[var(--ink)] [overflow-wrap:anywhere]">
+        <h3 className="font-display mt-1.5 text-[14px] font-semibold leading-snug text-[var(--ink)] sm:mt-2.5 sm:text-[15px] [overflow-wrap:anywhere]">
           {draft.title || 'Tanpa Judul'}
         </h3>
 
-        <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-[var(--muted)] [overflow-wrap:anywhere]">
+        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--muted)] sm:mt-1.5 sm:line-clamp-3 sm:text-sm [overflow-wrap:anywhere]">
           {excerpt || 'Isi draft masih kosong.'}
         </p>
       </div>
 
-      <div className="flex items-center justify-between gap-2 border-t border-[var(--line)] pt-2.5">
+      <div className="flex items-center justify-between gap-2 border-t border-[var(--line)] pt-2 sm:pt-2.5">
         <span className="mono text-[11px] text-[var(--muted)]">
           {draft.style ? `${draft.style} · ` : ''}
           {dateLabel}
@@ -99,7 +99,7 @@ export function DraftCard({
               onClick={() => onCopy(draft)}
               title="Salin draft"
               aria-label={`Salin ${draft.title}`}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:h-7 sm:w-7"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--surface-hover)]"
             >
               <Copy size={13} />
             </button>
@@ -110,7 +110,7 @@ export function DraftCard({
               onClick={() => onDelete(draft.id)}
               title="Hapus draft"
               aria-label={`Hapus ${draft.title}`}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--bg)] text-[var(--muted)] hover:border-[var(--status-low-border)] hover:bg-[var(--status-low-bg)] hover:text-[var(--status-low-fg)] sm:h-7 sm:w-7"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--bg)] text-[var(--muted)] hover:border-[var(--status-low-border)] hover:bg-[var(--status-low-bg)] hover:text-[var(--status-low-fg)]"
             >
               <Trash2 size={13} />
             </button>
@@ -118,7 +118,7 @@ export function DraftCard({
           <motion.div whileTap={isFull ? { scale: 0.96 } : undefined}>
             <Link
               href={`/tulis?draftId=${encodeURIComponent(draft.id)}`}
-              className="inline-flex min-h-[32px] items-center gap-1 rounded-lg bg-[var(--accent)] px-2.5 py-1 text-xs font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] sm:min-h-[28px]"
+              className="inline-flex min-h-[28px] items-center gap-1 rounded-lg bg-[var(--accent)] px-2 py-1 text-[11px] font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] sm:px-2.5 sm:text-xs"
             >
               <span>Buka</span>
               <ArrowUpRight size={13} />

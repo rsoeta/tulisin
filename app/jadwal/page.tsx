@@ -123,10 +123,10 @@ function JadwalArsipContent() {
       toast={toast}
     >
       {drafts.length > 0 && (
-        <div className="noria-card mb-4 flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="noria-card mb-3 flex flex-col gap-1.5 p-3 sm:mb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:p-4">
           <label
             htmlFor="jadwal-draft-picker"
-            className="text-xs font-semibold text-[var(--muted)]"
+            className="text-[11px] font-semibold text-[var(--muted)] sm:text-xs"
           >
             Draft yang dijadwalkan:
           </label>
@@ -137,7 +137,7 @@ function JadwalArsipContent() {
               setSelectedDraftId(e.target.value);
               setMarkedPosted(false);
             }}
-            className="h-11 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm font-semibold text-[var(--ink)] sm:h-10 sm:w-[320px]"
+            className="h-9 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1.5 text-[13px] font-semibold text-[var(--ink)] sm:h-10 sm:w-[320px] sm:rounded-xl sm:px-3 sm:py-2 sm:text-sm"
           >
             {drafts.map((d) => (
               <option key={d.id} value={d.id}>
@@ -148,7 +148,7 @@ function JadwalArsipContent() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <JadwalView
             title={activeDraft?.title || 'Belum ada draft'}

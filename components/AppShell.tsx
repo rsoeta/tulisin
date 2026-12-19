@@ -118,7 +118,7 @@ export function AppShell({
         />
 
         <PageTransition className="flex flex-1 flex-col">
-          <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 pb-24 pt-4 sm:px-6 lg:px-8 md:pb-8">
+          <main className="mx-auto w-full max-w-[1360px] flex-1 px-3 pb-20 pt-3 sm:px-6 sm:pt-4 lg:px-8 md:pb-8">
             {enableLargeTitle && (
               <motion.div
                 animate={
@@ -134,13 +134,13 @@ export function AppShell({
                   isFull ? { duration: 0.18, ease: iosEase } : { duration: 0 }
                 }
                 style={{ transformOrigin: 'left top' }}
-                className="mb-4"
+                className="mb-2.5 sm:mb-4"
               >
-                <h2 className="font-display text-[22px] font-semibold leading-tight tracking-tight text-[var(--ink)] sm:text-[26px]">
+                <h2 className="font-display text-[19px] font-semibold leading-tight tracking-tight text-[var(--ink)] sm:text-[26px]">
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="mt-1 text-sm text-[var(--muted)]">{subtitle}</p>
+                  <p className="mt-0.5 text-xs text-[var(--muted)] sm:mt-1 sm:text-sm">{subtitle}</p>
                 )}
               </motion.div>
             )}
@@ -152,14 +152,14 @@ export function AppShell({
       {/* Floating + Draft Baru on mobile with haptic tap */}
       <motion.div
         whileTap={isFull ? { scale: 0.96 } : undefined}
-        className="fixed bottom-[82px] right-4 z-30 sm:hidden"
+        className="fixed bottom-[64px] right-3 z-30 sm:hidden"
       >
         <Link
           href="/tulis?new=1"
           aria-label="Draft Baru"
-          className="flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold leading-tight text-[var(--accent-fg)] shadow-lg"
+          className="flex min-h-[34px] items-center gap-1 rounded-full bg-[var(--accent)] px-3 py-1.5 text-[11px] font-semibold leading-tight text-[var(--accent-fg)] shadow-lg"
         >
-          <Plus size={16} />
+          <Plus size={14} />
           <span>Draft Baru</span>
         </Link>
       </motion.div>
@@ -167,7 +167,7 @@ export function AppShell({
       {/* Mobile Bottom Nav */}
       <nav
         aria-label="Navigasi bawah"
-        className="ios-glass fixed bottom-0 left-0 right-0 z-30 flex items-stretch justify-between border-t border-[var(--line)] px-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5 md:hidden"
+        className="ios-glass fixed bottom-0 left-0 right-0 z-30 flex items-stretch justify-between border-t border-[var(--line)] px-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1 md:hidden"
       >
         {MOBILE_NAV.map((item) => {
           const active = isActive(item.href);
@@ -175,11 +175,11 @@ export function AppShell({
             <Link
               key={item.href}
               href={item.href}
-              className={`flex min-h-[40px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[11px] font-semibold ${
+              className={`flex min-h-[36px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-0.5 text-[10px] font-semibold ${
                 active ? 'text-[var(--accent)]' : 'text-[var(--muted)]'
               }`}
             >
-              <span className="relative flex h-7 w-10 items-center justify-center rounded-full">
+              <span className="relative flex h-6 w-8 items-center justify-center rounded-full">
                 {active &&
                   (isFull ? (
                     <motion.span
@@ -190,7 +190,7 @@ export function AppShell({
                   ) : (
                     <span className="absolute inset-0 rounded-full bg-[var(--accent-soft)]" />
                   ))}
-                <item.Icon size={17} className="relative z-10" />
+                <item.Icon size={15} className="relative z-10" />
               </span>
               <span className="truncate">{item.label}</span>
             </Link>
@@ -215,7 +215,7 @@ export function AppShell({
             transition={
               isFull ? { duration: 0.18, ease: iosEase } : { duration: isOff ? 0 : 0.14 }
             }
-            className={`ios-glass fixed bottom-24 right-4 z-50 max-w-[340px] rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl md:bottom-6 md:right-6 ${
+            className={`ios-glass fixed bottom-[70px] right-3 z-50 max-w-[320px] rounded-xl border px-3 py-2 text-[11px] font-semibold shadow-xl sm:bottom-6 sm:right-6 sm:max-w-[340px] sm:rounded-2xl sm:px-4 sm:py-3 sm:text-xs ${
               normalizedToast.tone === 'error'
                 ? 'border-[var(--status-low-border)] bg-[var(--status-low-bg)] text-[var(--status-low-fg)]'
                 : normalizedToast.tone === 'success'

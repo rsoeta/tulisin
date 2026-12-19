@@ -20,31 +20,31 @@ export default async function AdminWhitelistPage() {
   return (
     <div className="min-h-[100dvh] bg-[var(--bg)] text-[var(--ink)]">
       <header className="ios-glass sticky top-0 z-30 border-b border-[var(--line)]">
-        <div className="mx-auto flex min-h-[56px] max-w-[960px] items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2.5">
+        <div className="mx-auto flex min-h-[48px] max-w-[960px] items-center justify-between gap-2 px-3 py-1.5 sm:min-h-[56px] sm:gap-3 sm:px-6 sm:py-2 lg:px-8">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <Link
               href="/"
-              className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 text-xs font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:min-h-[30px]"
+              className="inline-flex min-h-[30px] items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1 text-[11px] font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:px-2.5 sm:text-xs"
             >
               <ArrowLeft size={13} /> Overview
             </Link>
-            <h1 className="font-display text-base font-semibold sm:text-lg">
+            <h1 className="font-display text-[15px] font-semibold sm:text-lg">
               Admin Whitelist
             </h1>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--status-ready-border)] bg-[var(--status-ready-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--status-ready-fg)]">
-            <ShieldCheck size={13} /> Owner
+          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--status-ready-border)] bg-[var(--status-ready-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-ready-fg)] sm:gap-1.5 sm:px-2.5 sm:text-xs">
+            <ShieldCheck size={12} /> Owner
           </span>
         </div>
       </header>
 
       <PageTransition>
-        <main className="mx-auto max-w-[960px] space-y-4 px-4 py-4 sm:px-6 lg:px-8">
+        <main className="mx-auto max-w-[960px] space-y-3 px-3 py-3 sm:space-y-4 sm:px-6 sm:py-4 lg:px-8">
         <section className="noria-card overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] px-4 py-3.5 lg:px-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] px-3 py-2.5 sm:px-4 sm:py-3.5 lg:px-5">
             <div>
-              <h2 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+              <h2 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
                 Daftar ALLOWED_EMAILS Aktif
               </h2>
               <p className="text-xs text-[var(--muted)]">
@@ -66,35 +66,35 @@ export default async function AdminWhitelistPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--line)] bg-[var(--bg)] text-xs text-[var(--muted)]">
-                    <th className="mono px-4 py-2.5 font-semibold">#</th>
-                    <th className="px-4 py-2.5 font-semibold">Email</th>
-                    <th className="px-4 py-2.5 font-semibold">Peran</th>
-                    <th className="px-4 py-2.5 font-semibold">Status</th>
+                  <tr className="border-b border-[var(--line)] bg-[var(--bg)] text-[11px] text-[var(--muted)] sm:text-xs">
+                    <th className="mono px-3 py-2 font-semibold sm:px-4 sm:py-2.5">#</th>
+                    <th className="px-3 py-2 font-semibold sm:px-4 sm:py-2.5">Email</th>
+                    <th className="px-3 py-2 font-semibold sm:px-4 sm:py-2.5">Peran</th>
+                    <th className="px-3 py-2 font-semibold sm:px-4 sm:py-2.5">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--line)]">
                   {allowedEmails.map((email, idx) => (
                     <tr key={email} className="hover:bg-[var(--bg)]">
-                      <td className="mono px-4 py-2.5 text-xs text-[var(--muted)]">
+                      <td className="mono px-3 py-2 text-xs text-[var(--muted)] sm:px-4 sm:py-2.5">
                         {idx + 1}
                       </td>
-                      <td className="mono px-4 py-2.5 text-xs font-medium text-[var(--ink)]">
+                      <td className="mono px-3 py-2 text-xs font-medium text-[var(--ink)] sm:px-4 sm:py-2.5">
                         {email}
                       </td>
-                      <td className="px-4 py-2.5">
+                      <td className="px-3 py-2 sm:px-4 sm:py-2.5">
                         {idx === 0 ? (
-                          <span className="rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-fg)]">
+                          <span className="rounded-full bg-[var(--accent)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-fg)] sm:px-2.5 sm:text-[11px]">
                             Owner
                           </span>
                         ) : (
-                          <span className="rounded-full border border-[var(--line)] bg-[var(--bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--muted)]">
+                          <span className="rounded-full border border-[var(--line)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted)] sm:px-2.5 sm:text-[11px]">
                             Anggota
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-2.5">
-                        <span className="rounded-full border border-[var(--status-ready-border)] bg-[var(--status-ready-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-ready-fg)]">
+                      <td className="px-3 py-2 sm:px-4 sm:py-2.5">
+                        <span className="rounded-full border border-[var(--status-ready-border)] bg-[var(--status-ready-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--status-ready-fg)] sm:px-2.5 sm:text-[11px]">
                           Diizinkan
                         </span>
                       </td>
@@ -106,8 +106,8 @@ export default async function AdminWhitelistPage() {
           )}
         </section>
 
-        <section className="noria-card p-4 lg:p-5">
-          <h2 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+        <section className="noria-card p-3 sm:p-4 lg:p-5">
+          <h2 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
             Cara Menambah atau Menghapus Email
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">
@@ -129,16 +129,16 @@ export default async function AdminWhitelistPage() {
             </li>
           </ol>
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 sm:mt-4">
             <Link
               href="/pengaturan"
-              className="inline-flex min-h-[40px] items-center rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:min-h-[36px]"
+              className="inline-flex min-h-[36px] items-center rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:rounded-xl sm:px-3.5 sm:text-sm"
             >
               Ke Pengaturan
             </Link>
             <Link
               href="/tulis"
-              className="inline-flex min-h-[40px] items-center rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] sm:min-h-[36px]"
+              className="inline-flex min-h-[36px] items-center rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] sm:rounded-xl sm:px-3.5 sm:text-sm"
             >
               Buka Studio Tulis
             </Link>

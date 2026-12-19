@@ -117,9 +117,9 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
               type="button"
               onClick={onCloseMobile}
               aria-label="Tutup menu"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--line)] text-[var(--ink)] md:hidden"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line)] text-[var(--ink)] md:hidden"
             >
-              <X size={17} />
+              <X size={16} />
             </button>
           )}
         </div>
@@ -133,7 +133,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                 href={item.href}
                 onClick={onCloseMobile}
                 title={compact ? item.label : undefined}
-                className={`relative flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors md:min-h-[36px] ${
+                className={`relative flex min-h-[36px] items-center gap-2 rounded-lg px-2.5 py-1.5 text-[13px] font-semibold transition-colors sm:gap-2.5 sm:rounded-xl sm:px-3 sm:py-2 ${
                   compact ? 'justify-center px-0' : ''
                 } ${
                   active
@@ -170,7 +170,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
               ? 'Ganti ke Mode Terang'
               : 'Ganti ke Mode Gelap'
           }
-          className={`flex min-h-[40px] w-full items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-hover)] md:min-h-[36px] ${
+          className={`flex min-h-[34px] w-full items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:min-h-[36px] sm:rounded-xl sm:px-3 ${
             compact ? 'justify-center px-0' : 'justify-between'
           }`}
         >
@@ -211,7 +211,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
         </button>
 
         <div
-          className={`flex items-center gap-2.5 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-2.5 ${
+          className={`flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--bg)] p-2 sm:gap-2.5 sm:rounded-2xl sm:p-2.5 ${
             compact ? 'justify-center' : ''
           }`}
         >
@@ -246,7 +246,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
           type="button"
           onClick={handleLogout}
           title="Keluar"
-          className={`flex min-h-[40px] w-full items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold text-[var(--muted)] hover:bg-[var(--status-low-bg)] hover:text-[var(--status-low-fg)] md:min-h-[36px] ${
+          className={`flex min-h-[34px] w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[var(--muted)] hover:bg-[var(--status-low-bg)] hover:text-[var(--status-low-fg)] sm:min-h-[36px] sm:rounded-xl sm:px-3 ${
             compact ? 'justify-center px-0' : ''
           }`}
         >
@@ -295,7 +295,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
               transition={
                 isFull ? spring : { duration: isOff ? 0 : 0.15 }
               }
-              className="relative z-10 h-full w-[252px] max-w-[82vw] border-r border-[var(--line)] shadow-2xl"
+              className="relative z-10 h-full w-[236px] max-w-[80vw] border-r border-[var(--line)] shadow-2xl"
             >
               {renderContent(false)}
             </motion.div>

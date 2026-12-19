@@ -93,20 +93,20 @@ export function PanelSkor({
           };
 
   return (
-    <div className="space-y-4">
-      <section className="noria-card p-4 lg:p-5">
+    <div className="space-y-3 sm:space-y-4">
+      <section className="noria-card p-3 sm:p-4 lg:p-5">
         <div className="flex items-end justify-between gap-2">
           <div>
-            <h3 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+            <h3 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
               Panel Skor
             </h3>
-            <p className="text-xs text-[var(--muted)]">
+            <p className="text-[11px] text-[var(--muted)] sm:text-xs">
               Evaluasi kualitas draft saat ini
             </p>
           </div>
-          <p className="font-display text-[26px] font-semibold leading-none text-[var(--ink)]">
+          <p className="font-display text-[22px] font-semibold leading-none text-[var(--ink)] sm:text-[26px]">
             <motion.span>{totalRounded}</motion.span>
-            <span className="mono text-xs font-normal text-[var(--muted)]">
+            <span className="mono text-[11px] font-normal text-[var(--muted)] sm:text-xs">
               /100
             </span>
           </p>
@@ -154,18 +154,18 @@ export function PanelSkor({
         </div>
       </section>
 
-      <section className={`rounded-2xl border p-4 ${remTheme.boxClass}`}>
+      <section className={`rounded-xl border p-3 sm:rounded-2xl sm:p-4 ${remTheme.boxClass}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="flex items-center gap-1.5 text-sm font-semibold">
-            <ShieldAlert size={16} />
+          <p className="flex items-center gap-1.5 text-xs font-semibold sm:text-sm">
+            <ShieldAlert size={15} />
             <span>Rem · {remTheme.label}</span>
           </p>
-          <span className="mono rounded-full border border-current/25 px-2.5 py-0.5 text-[11px] font-semibold">
+          <span className="mono rounded-full border border-current/25 px-2 py-0.5 text-[10px] font-semibold sm:px-2.5 sm:text-[11px]">
             {remTheme.badge}
           </span>
         </div>
 
-        <p className="mt-2.5 text-xs leading-relaxed">
+        <p className="mt-2 text-xs leading-relaxed sm:mt-2.5">
           {rem.pesan}
           {rem.level !== 'hijau' &&
           rem.kalimat_alternatif &&
@@ -178,19 +178,19 @@ export function PanelSkor({
           whileTap={isFull ? { scale: 0.96 } : undefined}
           type="button"
           onClick={onApplySafeSentence}
-          className="mt-3 min-h-[32px] rounded-lg bg-[var(--ink)] px-2.5 py-1 text-xs font-semibold leading-tight text-[var(--bg)] hover:opacity-90 sm:min-h-[28px]"
+          className="mt-2.5 min-h-[28px] rounded-lg bg-[var(--ink)] px-2 py-1 text-[11px] font-semibold leading-tight text-[var(--bg)] hover:opacity-90 sm:mt-3 sm:px-2.5 sm:text-xs"
         >
           Pakai Kalimat Aman
         </motion.button>
       </section>
 
-      <section className="noria-card p-4 lg:p-5">
-        <h3 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+      <section className="noria-card p-3 sm:p-4 lg:p-5">
+        <h3 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
           Saran Gambar
         </h3>
 
-        <div className="mt-3 space-y-2.5">
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3">
+        <div className="mt-2.5 space-y-2 sm:mt-3 sm:space-y-2.5">
+          <div className="rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2.5 sm:rounded-xl sm:p-3">
             <p className="mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               Deskripsi Foto
             </p>
@@ -206,13 +206,13 @@ export function PanelSkor({
                   'Deskripsi foto tersalin.'
                 )
               }
-              className="mt-2 inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:min-h-[28px]"
+              className="mt-2 inline-flex min-h-[28px] items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2 py-1 text-[11px] font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:px-2.5 sm:text-xs"
             >
               <Copy size={12} /> Salin
             </motion.button>
           </div>
 
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3">
+          <div className="rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2.5 sm:rounded-xl sm:p-3">
             <p className="mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               Prompt AI
             </p>
@@ -225,7 +225,7 @@ export function PanelSkor({
               onClick={() =>
                 onCopyText(saran_gambar.prompt_ai, 'Prompt AI tersalin.')
               }
-              className="mt-2 inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:min-h-[28px]"
+              className="mt-2 inline-flex min-h-[28px] items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2 py-1 text-[11px] font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:px-2.5 sm:text-xs"
             >
               <Copy size={12} /> Salin
             </motion.button>

@@ -150,9 +150,9 @@ export function TypographySettings({ onNotify }: TypographySettingsProps) {
   ];
 
   const previewCardContent = (
-    <div className="space-y-4 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-5">
+    <div className="space-y-3 rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3.5 sm:space-y-4 sm:rounded-2xl sm:p-5">
       <p
-        className="text-[11px] uppercase tracking-wider text-[var(--muted)]"
+        className="text-[10px] uppercase tracking-wider text-[var(--muted)] sm:text-[11px]"
         style={{
           fontFamily: getFontCssFamily(
             draft.monoFont,
@@ -164,7 +164,7 @@ export function TypographySettings({ onNotify }: TypographySettingsProps) {
       </p>
 
       <h4
-        className="text-2xl font-semibold leading-tight text-[var(--ink)]"
+        className="text-lg font-semibold leading-tight text-[var(--ink)] sm:text-2xl"
         style={{
           fontFamily: getFontCssFamily(draft.displayFont, "'Fraunces', serif"),
           fontStyle: draft.displayItalic ? 'italic' : 'normal',
@@ -231,29 +231,29 @@ export function TypographySettings({ onNotify }: TypographySettingsProps) {
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 sm:space-y-4">
       {/* 1. Preset Cepat */}
-      <section className="noria-card p-4 lg:p-5">
+      <section className="noria-card p-3 sm:p-4 lg:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-display flex items-center gap-2 text-[15px] font-semibold text-[var(--ink)]">
-              <Sparkles size={16} className="text-[var(--accent)]" />
+            <h2 className="font-display flex items-center gap-1.5 text-[14px] font-semibold text-[var(--ink)] sm:gap-2 sm:text-[15px]">
+              <Sparkles size={15} className="text-[var(--accent)]" />
               Preset Cepat Tipografi
             </h2>
-            <p className="mt-0.5 text-xs text-[var(--muted)]">
+            <p className="mt-0.5 text-[11px] text-[var(--muted)] sm:text-xs">
               Klik sekali untuk menerapkan pasangan font + ukuran + ritme baris.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setMobilePreviewOpen(true)}
-            className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 text-xs font-semibold leading-tight text-[var(--ink)] xl:hidden sm:min-h-[28px]"
+            className="inline-flex min-h-[28px] items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1 text-[11px] font-semibold leading-tight text-[var(--ink)] sm:gap-1.5 sm:px-2.5 sm:text-xs xl:hidden"
           >
-            <Eye size={13} /> Buka Preview Live
+            <Eye size={12} /> Buka Preview Live
           </button>
         </div>
 
-        <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-2.5 grid grid-cols-1 gap-2 sm:mt-3.5 sm:grid-cols-2 sm:gap-2.5 lg:grid-cols-3">
           {TYPOGRAPHY_PRESETS.map((preset) => {
             const active = activePresetId === preset.id;
             return (
@@ -262,7 +262,7 @@ export function TypographySettings({ onNotify }: TypographySettingsProps) {
                 key={preset.id}
                 type="button"
                 onClick={() => handleSelectPreset(preset.id)}
-                className={`flex min-h-[62px] flex-col items-start justify-between rounded-xl border p-3 text-left transition-all ${
+                className={`flex min-h-[54px] flex-col items-start justify-between rounded-lg border p-2.5 text-left transition-all sm:min-h-[62px] sm:rounded-xl sm:p-3 ${
                   active
                     ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)]'
                     : 'border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] hover:border-[var(--line-strong)]'
@@ -282,13 +282,13 @@ export function TypographySettings({ onNotify }: TypographySettingsProps) {
       </section>
 
       {/* 2. Custom Manual + 3. Preview Live */}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <section className="noria-card space-y-3.5 p-4 lg:p-5 xl:col-span-6">
-          <h3 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 xl:grid-cols-12">
+        <section className="noria-card space-y-3 p-3 sm:space-y-3.5 sm:p-4 lg:p-5 xl:col-span-6">
+          <h3 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
             Kustomisasi Manual
           </h3>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5 sm:space-y-3">
             {fontDropdowns.map((field) => (
               <div key={field.key}>
                 <label
@@ -297,14 +297,14 @@ export function TypographySettings({ onNotify }: TypographySettingsProps) {
                 >
                   {field.label}
                 </label>
-                <p className="text-[11px] text-[var(--muted)]">{field.hint}</p>
+                <p className="text-[10px] text-[var(--muted)] sm:text-[11px]">{field.hint}</p>
                 <select
                   id={field.id}
                   value={draft[field.key]}
                   onChange={(e) =>
                     updateDraft({ [field.key]: e.target.value })
                   }
-                  className="mt-1 h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm font-medium text-[var(--ink)] sm:h-10"
+                  className="mt-1 h-9 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--ink)] sm:h-10 sm:rounded-xl sm:px-3 sm:py-2 sm:text-sm"
                 >
                   {FONT_REGISTRY.map((font) => (
                     <option key={font.name} value={font.name}>
@@ -397,7 +397,7 @@ export function TypographySettings({ onNotify }: TypographySettingsProps) {
 
             <label
               htmlFor="toggle-display-italic"
-              className="flex min-h-[40px] items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold text-[var(--ink)] sm:min-h-[36px]"
+              className="flex min-h-[36px] items-center justify-between rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)] sm:rounded-xl sm:px-3 sm:py-2"
             >
               <span>Judul pakai Italic untuk aksen</span>
               <input
@@ -414,14 +414,14 @@ export function TypographySettings({ onNotify }: TypographySettingsProps) {
         </section>
 
         {/* Live Preview Panel */}
-        <section className="noria-card flex flex-col justify-between p-4 lg:p-5 xl:col-span-6">
+        <section className="noria-card flex flex-col justify-between p-3 sm:p-4 lg:p-5 xl:col-span-6">
           <div>
-            <div className="mb-3.5 flex items-center justify-between gap-2 border-b border-[var(--line)] pb-2.5">
-              <h3 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+            <div className="mb-3 flex items-center justify-between gap-2 border-b border-[var(--line)] pb-2 sm:mb-3.5 sm:pb-2.5">
+              <h3 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
                 Preview Live
               </h3>
               <span
-                className="rounded-full border border-[var(--line)] bg-[var(--bg)] px-2.5 py-0.5 text-[11px] text-[var(--muted)]"
+                className="rounded-full border border-[var(--line)] bg-[var(--bg)] px-2 py-0.5 text-[10px] text-[var(--muted)] sm:px-2.5 sm:text-[11px]"
                 style={{
                   fontFamily: getFontCssFamily(
                     draft.monoFont,
@@ -437,15 +437,15 @@ export function TypographySettings({ onNotify }: TypographySettingsProps) {
             {previewCardContent}
           </div>
 
-          <div className="mt-4 flex flex-col gap-2 border-t border-[var(--line)] pt-3.5 sm:flex-row sm:flex-wrap">
+          <div className="mt-3 flex flex-col gap-2 border-t border-[var(--line)] pt-3 sm:mt-4 sm:flex-row sm:flex-wrap sm:pt-3.5">
             <motion.button
               whileTap={isFull ? { scale: 0.96 } : undefined}
               type="button"
               disabled={isSaving}
               onClick={handleSave}
-              className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:min-h-[36px]"
+              className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:gap-2 sm:rounded-xl sm:px-3.5 sm:text-sm"
             >
-              <Save size={15} />
+              <Save size={14} />
               {isSaving ? 'Menyimpan…' : 'Simpan Pengaturan'}
             </motion.button>
 
@@ -454,16 +454,16 @@ export function TypographySettings({ onNotify }: TypographySettingsProps) {
               type="button"
               disabled={isSaving}
               onClick={handleReset}
-              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] disabled:opacity-60 sm:min-h-[36px]"
+              className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] disabled:opacity-60 sm:rounded-xl sm:px-3.5 sm:text-sm"
             >
-              <RotateCcw size={14} /> Reset ke Default
+              <RotateCcw size={13} /> Reset ke Default
             </motion.button>
 
             <Link
               href="/tulis"
-              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:min-h-[36px]"
+              className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:rounded-xl sm:px-3.5 sm:text-sm"
             >
-              <ArrowLeft size={14} /> Kembali ke Tulis
+              <ArrowLeft size={13} /> Kembali ke Tulis
             </Link>
           </div>
         </section>
@@ -491,20 +491,20 @@ export function TypographySettings({ onNotify }: TypographySettingsProps) {
               animate={{ y: 0 }}
               exit={isOff ? undefined : { y: '100%' }}
               transition={isFull ? spring : { duration: isOff ? 0 : 0.15 }}
-              className="ios-glass relative z-10 max-h-[86dvh] w-full max-w-[540px] overflow-y-auto rounded-t-2xl border border-[var(--line)] p-4 shadow-2xl sm:p-5"
+              className="ios-glass relative z-10 max-h-[86dvh] w-full max-w-[540px] overflow-y-auto rounded-t-2xl border border-[var(--line)] p-3.5 shadow-2xl sm:p-5"
             >
-              <div className="mx-auto mb-3 h-1.5 w-11 rounded-full bg-[var(--line-strong)]" />
-              <div className="mb-3 flex items-center justify-between border-b border-[var(--line)] pb-2.5">
-                <h3 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+              <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-[var(--line-strong)]" />
+              <div className="mb-2.5 flex items-center justify-between border-b border-[var(--line)] pb-2 sm:mb-3 sm:pb-2.5">
+                <h3 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
                   Preview Live Tipografi
                 </h3>
                 <button
                   type="button"
                   onClick={() => setMobilePreviewOpen(false)}
                   aria-label="Tutup preview"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line)]"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--line)] sm:h-8 sm:w-8"
                 >
-                  <X size={16} />
+                  <X size={15} />
                 </button>
               </div>
               {previewCardContent}

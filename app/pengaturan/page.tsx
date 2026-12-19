@@ -147,10 +147,10 @@ export default function PengaturanPage() {
       enableLargeTitle
       toast={toast}
     >
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
         {/* Settings Left Sidebar / Mobile Horizontal Scroll Tabs */}
         <aside className="lg:col-span-3">
-          <div className="noria-card p-1.5">
+          <div className="noria-card p-1 sm:p-1.5">
             <nav
               aria-label="Tab pengaturan"
               className="no-scrollbar flex gap-1 overflow-x-auto lg:flex-col"
@@ -162,7 +162,7 @@ export default function PengaturanPage() {
                     key={t.key}
                     type="button"
                     onClick={() => setActiveTab(t.key)}
-                    className={`relative flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors sm:min-h-[36px] ${
+                    className={`relative flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors sm:min-h-[36px] sm:gap-2 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs ${
                       active
                         ? 'text-[var(--accent-soft-ink)]'
                         : 'text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]'
@@ -202,15 +202,15 @@ export default function PengaturanPage() {
               )}
 
               {activeTab === 'umum' && (
-                <section className="noria-card max-w-2xl p-4 lg:p-5">
-                  <h2 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+                <section className="noria-card max-w-2xl p-3 sm:p-4 lg:p-5">
+                  <h2 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
                     Informasi Umum
                   </h2>
-                  <p className="mt-0.5 text-xs text-[var(--muted)]">
+                  <p className="mt-0.5 text-[11px] text-[var(--muted)] sm:text-xs">
                     Profil pengguna dan status akses whitelist.
                   </p>
 
-                  <form onSubmit={handleSaveGeneral} className="mt-4 space-y-3.5">
+                  <form onSubmit={handleSaveGeneral} className="mt-3 space-y-3 sm:mt-4 sm:space-y-3.5">
                     <div>
                       <label
                         htmlFor="settings-user-name"
@@ -223,7 +223,7 @@ export default function PengaturanPage() {
                         value={nameInput}
                         onChange={(e) => setNameInput(e.target.value)}
                         maxLength={100}
-                        className="mt-1.5 h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--ink)] sm:h-10"
+                        className="mt-1 h-9 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1.5 text-[13px] text-[var(--ink)] sm:mt-1.5 sm:h-10 sm:rounded-xl sm:px-3 sm:py-2 sm:text-sm"
                       />
                     </div>
 
@@ -231,21 +231,21 @@ export default function PengaturanPage() {
                       <span className="block text-xs font-semibold text-[var(--ink)]">
                         Email Terdaftar
                       </span>
-                      <p className="mono mt-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-xs text-[var(--muted)]">
+                      <p className="mono mt-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--muted)] sm:mt-1.5 sm:rounded-xl sm:px-3 sm:py-2">
                         {meta?.email || session?.user?.email || '—'}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2.5 sm:rounded-xl sm:p-3">
                       <div>
                         <p className="text-xs font-semibold text-[var(--ink)]">
                           Status Whitelist
                         </p>
-                        <p className="text-[11px] text-[var(--muted)]">
+                        <p className="text-[10px] text-[var(--muted)] sm:text-[11px]">
                           Dicek otomatis pada ALLOWED_EMAILS
                         </p>
                       </div>
-                      <span className="rounded-full border border-[var(--status-ready-border)] bg-[var(--status-ready-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--status-ready-fg)]">
+                      <span className="rounded-full border border-[var(--status-ready-border)] bg-[var(--status-ready-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-ready-fg)] sm:text-xs">
                         {meta?.isOwner ? 'Owner · Diizinkan' : 'Diizinkan'}
                       </span>
                     </div>
@@ -254,7 +254,7 @@ export default function PengaturanPage() {
                       whileTap={isFull ? { scale: 0.96 } : undefined}
                       type="submit"
                       disabled={isSaving}
-                      className="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:min-h-[36px]"
+                      className="inline-flex min-h-[36px] items-center justify-center rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:rounded-xl sm:px-3.5 sm:text-sm"
                     >
                       {isSaving ? 'Menyimpan…' : 'Simpan Nama'}
                     </motion.button>
@@ -263,21 +263,21 @@ export default function PengaturanPage() {
               )}
 
               {activeTab === 'tampilan' && (
-                <section className="noria-card max-w-2xl p-4 lg:p-5">
-                  <h2 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+                <section className="noria-card max-w-2xl p-3 sm:p-4 lg:p-5">
+                  <h2 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
                     Tampilan &amp; Motion
                   </h2>
-                  <p className="mt-0.5 text-xs text-[var(--muted)]">
+                  <p className="mt-0.5 text-[11px] text-[var(--muted)] sm:text-xs">
                     Pilih mode terang/gelap, warna aksen utama, dan tingkat
                     animasi cinematic iOS per akun.
                   </p>
 
-                  <div className="mt-4 space-y-4">
+                  <div className="mt-3 space-y-3 sm:mt-4 sm:space-y-4">
                     <div>
                       <p className="text-xs font-semibold text-[var(--ink)]">
                         Mode Warna
                       </p>
-                      <div className="mt-2 grid grid-cols-2 gap-2.5">
+                      <div className="mt-1.5 grid grid-cols-2 gap-2 sm:mt-2 sm:gap-2.5">
                         <motion.button
                           whileTap={isFull ? { scale: 0.97 } : undefined}
                           type="button"
@@ -290,13 +290,13 @@ export default function PengaturanPage() {
                               motionLevel: motionChoice,
                             });
                           }}
-                          className={`flex min-h-[42px] items-center justify-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold sm:min-h-[38px] ${
+                          className={`flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold sm:min-h-[38px] sm:gap-2 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs ${
                             themeChoice === 'light'
                               ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)]'
                               : 'border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]'
                           }`}
                         >
-                          <Sun size={15} /> Light (#F7F7F5)
+                          <Sun size={14} /> Light (#F7F7F5)
                         </motion.button>
                         <motion.button
                           whileTap={isFull ? { scale: 0.97 } : undefined}
@@ -310,13 +310,13 @@ export default function PengaturanPage() {
                               motionLevel: motionChoice,
                             });
                           }}
-                          className={`flex min-h-[42px] items-center justify-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold sm:min-h-[38px] ${
+                          className={`flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold sm:min-h-[38px] sm:gap-2 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs ${
                             themeChoice === 'dark'
                               ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)]'
                               : 'border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]'
                           }`}
                         >
-                          <Moon size={15} /> Dark (#121210)
+                          <Moon size={14} /> Dark (#121210)
                         </motion.button>
                       </div>
                     </div>
@@ -325,7 +325,7 @@ export default function PengaturanPage() {
                       <p className="text-xs font-semibold text-[var(--ink)]">
                         Warna Aksen Tombol Utama
                       </p>
-                      <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                      <div className="mt-1.5 grid grid-cols-2 gap-2 sm:mt-2 sm:grid-cols-4 sm:gap-2.5">
                         {ACCENT_OPTIONS.map((opt) => (
                           <motion.button
                             whileTap={isFull ? { scale: 0.97 } : undefined}
@@ -340,7 +340,7 @@ export default function PengaturanPage() {
                                 motionLevel: motionChoice,
                               });
                             }}
-                            className={`flex min-h-[42px] items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold sm:min-h-[38px] ${
+                            className={`flex min-h-[36px] items-center gap-2 rounded-lg border px-2.5 py-1 text-[11px] font-semibold sm:min-h-[38px] sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs ${
                               accentChoice === opt.id
                                 ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)]'
                                 : 'border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]'
@@ -376,7 +376,7 @@ export default function PengaturanPage() {
                                 motionLevel: m.id,
                               });
                             }}
-                            className={`flex flex-col items-start rounded-2xl border p-3.5 text-left ${
+                            className={`flex flex-col items-start rounded-lg border p-2.5 text-left sm:rounded-2xl sm:p-3.5 ${
                               motionChoice === m.id
                                 ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)]'
                                 : 'border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]'
@@ -398,7 +398,7 @@ export default function PengaturanPage() {
                       type="button"
                       disabled={isSaving}
                       onClick={handleSaveAppearance}
-                      className="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:min-h-[36px]"
+                      className="inline-flex min-h-[36px] items-center justify-center rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:rounded-xl sm:px-3.5 sm:text-sm"
                     >
                       {isSaving ? 'Menyimpan…' : 'Simpan Tampilan & Motion'}
                     </motion.button>
@@ -407,17 +407,17 @@ export default function PengaturanPage() {
               )}
 
               {activeTab === 'akun' && (
-                <section className="noria-card max-w-2xl space-y-4 p-4 lg:p-5">
+                <section className="noria-card max-w-2xl space-y-3 p-3 sm:space-y-4 sm:p-4 lg:p-5">
                   <div>
-                    <h2 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+                    <h2 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
                       Akun &amp; Sesi
                     </h2>
-                    <p className="mt-0.5 text-xs text-[var(--muted)]">
+                    <p className="mt-0.5 text-[11px] text-[var(--muted)] sm:text-xs">
                       Informasi autentikasi dan pengelolaan sesi login.
                     </p>
                   </div>
 
-                  <div className="space-y-2.5 rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3.5">
+                  <div className="space-y-2 rounded-lg border border-[var(--line)] bg-[var(--bg)] p-3 sm:space-y-2.5 sm:rounded-xl sm:p-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="text-[var(--muted)]">
                         Metode Login Aktif
@@ -443,13 +443,13 @@ export default function PengaturanPage() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex flex-wrap gap-2 sm:gap-2.5">
                     {meta?.isOwner && (
                       <Link
                         href="/admin/whitelist"
-                        className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:min-h-[36px]"
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:gap-2 sm:rounded-xl sm:px-3.5 sm:text-sm"
                       >
-                        <ShieldCheck size={15} /> Kelola Whitelist Admin
+                        <ShieldCheck size={14} /> Kelola Whitelist Admin
                       </Link>
                     )}
 
@@ -457,9 +457,9 @@ export default function PengaturanPage() {
                       whileTap={isFull ? { scale: 0.96 } : undefined}
                       type="button"
                       onClick={handleLogout}
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[var(--status-low-border)] bg-[var(--status-low-bg)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--status-low-fg)] sm:min-h-[36px]"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--status-low-border)] bg-[var(--status-low-bg)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--status-low-fg)] sm:gap-2 sm:rounded-xl sm:px-3.5 sm:text-sm"
                     >
-                      <LogOut size={15} /> Keluar dari Akun
+                      <LogOut size={14} /> Keluar dari Akun
                     </motion.button>
                   </div>
                 </section>

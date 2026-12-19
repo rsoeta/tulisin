@@ -24,23 +24,23 @@ export function JadwalView({
   const [reminder, setReminder] = useState(true);
 
   return (
-    <section className="noria-card p-4 lg:p-5">
-      <h2 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+    <section className="noria-card p-3 sm:p-4 lg:p-5">
+      <h2 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
         Jadwal Posting
       </h2>
-      <p className="mt-0.5 text-xs text-[var(--muted)]">
+      <p className="mt-0.5 text-[11px] text-[var(--muted)] sm:text-xs">
         Siapkan momen terbaik untuk dibaca audiens Facebook.
       </p>
 
-      <div className="mt-3.5 rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3.5">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="mt-3 rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2.5 sm:mt-3.5 sm:rounded-xl sm:p-3.5">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
           <label className="text-xs font-semibold text-[var(--ink)]">
             Tanggal
             <input
               type="date"
               value={dateVal}
               onChange={(e) => setDateVal(e.target.value)}
-              className="mono mt-1.5 h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] sm:h-10"
+              className="mono mt-1 h-9 w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 text-[13px] text-[var(--ink)] sm:mt-1.5 sm:h-10 sm:rounded-xl sm:px-3 sm:py-2 sm:text-sm"
             />
           </label>
           <label className="text-xs font-semibold text-[var(--ink)]">
@@ -49,12 +49,12 @@ export function JadwalView({
               type="time"
               value={timeVal}
               onChange={(e) => setTimeVal(e.target.value)}
-              className="mono mt-1.5 h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] sm:h-10"
+              className="mono mt-1 h-9 w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 text-[13px] text-[var(--ink)] sm:mt-1.5 sm:h-10 sm:rounded-xl sm:px-3 sm:py-2 sm:text-sm"
             />
           </label>
         </div>
 
-        <label className="mt-3 flex min-h-[40px] items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--ink)] sm:min-h-[36px]">
+        <label className="mt-2.5 flex min-h-[36px] items-center justify-between rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)] sm:mt-3 sm:rounded-xl sm:px-3 sm:py-2">
           <span className="flex items-center gap-2">
             <Bell size={15} /> Pengingat sebelum posting
           </span>
@@ -67,36 +67,36 @@ export function JadwalView({
         </label>
       </div>
 
-      <h3 className="mt-4 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <h3 className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)] sm:mt-4 sm:text-xs">
         Pratinjau draft
       </h3>
-      <article className="mt-2 rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3.5">
-        <p className="mono text-[11px] font-medium text-[var(--muted)]">
+      <article className="mt-1.5 rounded-lg border border-[var(--line)] bg-[var(--bg)] p-3 sm:mt-2 sm:rounded-xl sm:p-3.5">
+        <p className="mono text-[10px] font-medium text-[var(--muted)] sm:text-[11px]">
           {dateVal} · {timeVal} WIB
         </p>
-        <h4 className="font-display mt-1.5 text-[15px] font-semibold text-[var(--ink)]">
+        <h4 className="font-display mt-1 text-[14px] font-semibold text-[var(--ink)] sm:mt-1.5 sm:text-[15px]">
           {title}
         </h4>
-        <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-[var(--muted)] [overflow-wrap:anywhere]">
+        <p className="mt-1 whitespace-pre-wrap text-xs leading-relaxed text-[var(--muted)] sm:mt-1.5 sm:text-sm [overflow-wrap:anywhere]">
           {content
             ? `${content.slice(0, 420)}${content.length > 420 ? '…' : ''}`
             : 'Belum ada isi draft terpilih.'}
         </p>
       </article>
 
-      <div className="mt-3.5 flex flex-col gap-2">
+      <div className="mt-3 flex flex-col gap-2 sm:mt-3.5">
         <button
           type="button"
           onClick={onCopyAndOpenFacebook}
-          className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] sm:min-h-[36px]"
+          className="inline-flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] sm:gap-2 sm:rounded-xl sm:px-3.5 sm:text-sm"
         >
-          <Copy size={15} /> Salin Draft dan Buka Facebook
+          <Copy size={14} /> Salin Draft dan Buka Facebook
         </button>
 
         <button
           type="button"
           onClick={onMarkPosted}
-          className={`inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl border px-3.5 py-1.5 text-sm font-semibold leading-tight sm:min-h-[36px] ${
+          className={`inline-flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-[13px] font-semibold leading-tight sm:gap-2 sm:rounded-xl sm:px-3.5 sm:text-sm ${
             isMarkedPosted
               ? 'border-[var(--status-ready-border)] bg-[var(--status-ready-bg)] text-[var(--status-ready-fg)]'
               : 'border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--surface-hover)]'
@@ -164,12 +164,12 @@ export function ArsipView({
   }
 
   return (
-    <section className="space-y-4">
-      <div className="noria-card p-4 lg:p-5">
-        <h2 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+    <section className="space-y-3 sm:space-y-4">
+      <div className="noria-card p-3 sm:p-4 lg:p-5">
+        <h2 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
           Arsip &amp; Hasil
         </h2>
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-2.5 grid grid-cols-2 gap-2 sm:mt-3 sm:gap-3">
           {[
             { n: ideas.length, l: 'Total Ide' },
             { n: draftCount, l: 'Draft Jadi' },
@@ -178,12 +178,12 @@ export function ArsipView({
           ].map((stat) => (
             <div
               key={stat.l}
-              className="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3"
+              className="rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2.5 sm:rounded-xl sm:p-3"
             >
-              <p className="font-display text-2xl font-semibold text-[var(--ink)]">
+              <p className="font-display text-[20px] font-semibold leading-none text-[var(--ink)] sm:text-2xl">
                 {stat.n}
               </p>
-              <p className="mono mt-0.5 text-[11px] text-[var(--muted)]">
+              <p className="mono mt-1 text-[10px] text-[var(--muted)] sm:mt-0.5 sm:text-[11px]">
                 {stat.l}
               </p>
             </div>
@@ -192,22 +192,22 @@ export function ArsipView({
 
         <form
           onSubmit={handleSubmit}
-          className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3.5"
+          className="mt-3 rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2.5 sm:mt-4 sm:rounded-xl sm:p-3.5"
         >
-          <h3 className="text-sm font-semibold text-[var(--ink)]">
+          <h3 className="text-[13px] font-semibold text-[var(--ink)] sm:text-sm">
             Catat hasil posting
           </h3>
-          <label className="mt-2.5 block text-xs font-semibold text-[var(--ink)]">
+          <label className="mt-2 block text-xs font-semibold text-[var(--ink)] sm:mt-2.5">
             Link Posting
             <input
               value={link}
               onChange={(e) => setLink(e.target.value)}
               placeholder="https://www.facebook.com/..."
-              className="mt-1 h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] sm:h-10"
+              className="mt-1 h-9 w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 text-[13px] text-[var(--ink)] sm:h-10 sm:rounded-xl sm:px-3 sm:py-2 sm:text-sm"
             />
           </label>
 
-          <div className="mt-2.5 grid grid-cols-2 gap-3">
+          <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-2.5 sm:gap-3">
             <label className="text-xs font-semibold text-[var(--ink)]">
               Jumlah Like
               <input
@@ -216,7 +216,7 @@ export function ArsipView({
                 value={likes}
                 onChange={(e) => setLikes(e.target.value)}
                 placeholder="0"
-                className="mono mt-1 h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] sm:h-10"
+                className="mono mt-1 h-9 w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 text-[13px] text-[var(--ink)] sm:h-10 sm:rounded-xl sm:px-3 sm:py-2 sm:text-sm"
               />
             </label>
             <label className="text-xs font-semibold text-[var(--ink)]">
@@ -227,40 +227,40 @@ export function ArsipView({
                 value={comments}
                 onChange={(e) => setComments(e.target.value)}
                 placeholder="0"
-                className="mono mt-1 h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] sm:h-10"
+                className="mono mt-1 h-9 w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 text-[13px] text-[var(--ink)] sm:h-10 sm:rounded-xl sm:px-3 sm:py-2 sm:text-sm"
               />
             </label>
           </div>
 
-          <label className="mt-2.5 block text-xs font-semibold text-[var(--ink)]">
+          <label className="mt-2 block text-xs font-semibold text-[var(--ink)] sm:mt-2.5">
             Catatan evaluasi
             <textarea
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Apa yang bekerja? Apa yang bisa diperbaiki?"
-              className="mt-1 min-h-[76px] w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
+              className="mt-1 min-h-[64px] w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 text-[13px] text-[var(--ink)] sm:min-h-[76px] sm:rounded-xl sm:px-3 sm:py-2 sm:text-sm"
             />
           </label>
 
           <button
             type="submit"
             disabled={saving || !link.trim()}
-            className="mt-3 min-h-[40px] w-full rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-55 sm:min-h-[36px]"
+            className="mt-2.5 min-h-[36px] w-full rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-55 sm:mt-3 sm:rounded-xl sm:px-3.5 sm:text-sm"
           >
             {saving ? 'Menyimpan…' : 'Simpan Hasil'}
           </button>
         </form>
       </div>
 
-      <div className="noria-card p-4 lg:p-5">
-        <h3 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+      <div className="noria-card p-3 sm:p-4 lg:p-5">
+        <h3 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
           Daftar arsip
         </h3>
-        <div className="mt-3 space-y-3">
+        <div className="mt-2.5 space-y-2 sm:mt-3 sm:space-y-3">
           {results.map((item) => (
             <article
               key={item.id}
-              className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4"
+              className="rounded-lg border border-[var(--line)] bg-[var(--bg)] p-3 sm:rounded-2xl sm:p-4"
             >
               <a
                 href={item.link}

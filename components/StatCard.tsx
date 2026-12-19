@@ -38,23 +38,23 @@ export function StatCard({
             ? { duration: 0.18, delay: Math.min(index, 3) * 0.02, ease: iosEase }
             : { duration: 0.15 }
       }
-      className="noria-card noria-card-hover p-4"
+      className="noria-card noria-card-hover p-3 sm:p-4"
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-[var(--muted)]">
+      <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+        <span className="truncate text-[11px] font-semibold text-[var(--muted)] sm:text-xs">
           {label}
         </span>
         {Icon && (
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--surface-subtle)] text-[var(--muted)]">
-            <Icon size={15} />
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-subtle)] text-[var(--muted)] sm:h-7 sm:w-7">
+            <Icon size={13} />
           </span>
         )}
       </div>
-      <p className="font-display mt-2.5 text-[24px] font-semibold leading-none text-[var(--ink)] sm:text-[28px]">
+      <p className="font-display mt-1.5 text-[20px] font-semibold leading-none text-[var(--ink)] sm:mt-2.5 sm:text-[28px]">
         {value}
       </p>
       {hint && (
-        <p className="mono mt-2 truncate text-[11px] text-[var(--muted)]">
+        <p className="mono mt-1 truncate text-[10px] text-[var(--muted)] sm:mt-2 sm:text-[11px]">
           {hint}
         </p>
       )}

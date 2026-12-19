@@ -108,13 +108,13 @@ function DraftListContent() {
       searchPlaceholder="Cari judul atau isi draft…"
       toast={toast}
     >
-      <div className="no-scrollbar mb-4 flex gap-1.5 overflow-x-auto pb-1">
+      <div className="no-scrollbar mb-3 flex gap-1 overflow-x-auto pb-1 sm:mb-4 sm:gap-1.5">
         {DRAFT_FILTERS.map((item) => (
           <button
             type="button"
             key={item.key}
             onClick={() => setFilter(item.key)}
-            className={`relative min-h-[34px] shrink-0 rounded-lg px-3 py-1 text-xs font-semibold leading-tight transition-colors sm:min-h-[30px] ${
+            className={`relative min-h-[30px] shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold leading-tight transition-colors sm:px-3 sm:text-xs ${
               filter === item.key
                 ? 'text-[var(--bg)]'
                 : 'border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)]'
@@ -153,7 +153,7 @@ function DraftListContent() {
           actionHref="/tulis?new=1"
         />
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence initial>
             {filteredDrafts.map((draft, idx) => (
               <DraftCard

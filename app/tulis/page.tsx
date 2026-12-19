@@ -565,7 +565,7 @@ function TulisStudioContent() {
       toast={toast}
     >
       {/* Mobile/Tablet switcher tabs */}
-      <div className="mb-4 flex gap-2 rounded-2xl border border-[var(--line)] bg-[var(--surface-glass)] p-1 xl:hidden">
+      <div className="mb-2.5 flex gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface-glass)] p-1 sm:mb-4 sm:gap-2 sm:rounded-2xl xl:hidden">
         {(
           [
             { k: 'ide', label: '1. Gali Ide' },
@@ -577,7 +577,7 @@ function TulisStudioContent() {
             type="button"
             key={item.k}
             onClick={() => setMobileStage(item.k)}
-            className={`relative min-h-[36px] flex-1 rounded-lg px-2 py-1 text-xs font-semibold leading-tight transition-colors ${
+            className={`relative min-h-[32px] flex-1 rounded-lg px-1.5 py-1 text-[11px] font-semibold leading-tight transition-colors sm:min-h-[36px] sm:px-2 sm:text-xs ${
               mobileStage === item.k
                 ? 'text-[var(--accent-fg)]'
                 : 'text-[var(--muted)]'
@@ -599,7 +599,7 @@ function TulisStudioContent() {
       </div>
 
       {/* 3-Column Studio Grid on Desktop xl, 2-Column on md, 1-Column Stack on Mobile */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-12">
         {/* Left Column: Gali Ide */}
         <div
           className={`md:col-span-5 xl:col-span-3 ${
@@ -626,10 +626,10 @@ function TulisStudioContent() {
           }`}
         >
           {isLoadingData ? (
-            <div className="noria-card space-y-3 p-4 lg:p-5">
-              <div className="skeleton h-8 w-44" />
-              <div className="skeleton h-10 w-full" />
-              <div className="skeleton h-[340px] w-full" />
+            <div className="noria-card space-y-2.5 p-3 sm:space-y-3 sm:p-4 lg:p-5">
+              <div className="skeleton h-7 w-40 sm:h-8 sm:w-44" />
+              <div className="skeleton h-9 w-full sm:h-10" />
+              <div className="skeleton h-[260px] w-full sm:h-[340px]" />
             </div>
           ) : drafts.length === 0 &&
             !draftContent &&
@@ -688,7 +688,7 @@ function TulisStudioContent() {
             mobileStage === 'analisis' ? 'block' : 'hidden md:block'
           }`}
         >
-          <div className="noria-card mb-3 flex gap-1.5 rounded-xl p-1">
+          <div className="noria-card mb-2.5 flex gap-1 rounded-xl p-1 sm:mb-3 sm:gap-1.5">
             {(
               [
                 { k: 'skor', label: 'Skor, Rem & Gambar' },
@@ -699,7 +699,7 @@ function TulisStudioContent() {
                 key={t.k}
                 type="button"
                 onClick={() => setRightTab(t.k)}
-                className={`relative min-h-[34px] flex-1 rounded-lg px-2.5 py-1 text-xs font-semibold leading-tight transition-colors sm:min-h-[30px] ${
+                className={`relative min-h-[30px] flex-1 rounded-lg px-2 py-1 text-[11px] font-semibold leading-tight transition-colors sm:px-2.5 sm:text-xs ${
                   rightTab === t.k
                     ? 'text-[var(--bg)]'
                     : 'text-[var(--muted)] hover:text-[var(--ink)]'

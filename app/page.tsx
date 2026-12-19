@@ -198,24 +198,24 @@ export default function OverviewPage() {
   if (status !== 'authenticated' || !session?.user) {
     return (
       <div className="min-h-[100dvh] bg-[var(--bg)] text-[var(--ink)]">
-        <header className="mx-auto flex max-w-[1040px] items-center justify-between px-4 py-4 sm:px-6">
+        <header className="mx-auto flex max-w-[1040px] items-center justify-between px-3 py-3 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2">
-            <span className="font-display flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--accent)] text-base font-bold text-[var(--accent-fg)]">
+            <span className="font-display flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-sm font-bold text-[var(--accent-fg)] sm:h-8 sm:w-8 sm:rounded-xl sm:text-base">
               T
             </span>
-            <span className="font-display text-lg font-semibold">Tulisin</span>
+            <span className="font-display text-base font-semibold sm:text-lg">Tulisin</span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <Link
               href="/login"
-              className="inline-flex min-h-[36px] items-center rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:min-h-[34px]"
+              className="inline-flex min-h-[32px] items-center rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-[13px] font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:min-h-[34px] sm:rounded-xl sm:px-3.5 sm:py-1.5 sm:text-sm"
             >
               Masuk
             </Link>
             <Link
               href="/register"
-              className="inline-flex min-h-[36px] items-center rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] sm:min-h-[34px]"
+              className="inline-flex min-h-[32px] items-center rounded-lg bg-[var(--accent)] px-3 py-1 text-[13px] font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] sm:min-h-[34px] sm:rounded-xl sm:px-3.5 sm:py-1.5 sm:text-sm"
             >
               Daftar
             </Link>
@@ -223,56 +223,56 @@ export default function OverviewPage() {
         </header>
 
         <PageTransition>
-          <main className="mx-auto grid max-w-[1040px] grid-cols-1 gap-6 px-4 pb-12 pt-6 sm:px-6 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <p className="mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
-              STUDIO ARTIKEL FACEBOOK
-            </p>
-            <h1 className="font-display mt-2.5 text-[26px] font-semibold leading-[1.12] text-[var(--ink)] sm:text-[34px]">
-              Ide mentah, jadi tulisan yang dibaca.
-            </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-[15px]">
-              Ubah satu kalimat ide menjadi draft artikel Facebook 300–500 kata
-              dengan Gemini, panel skor 6 metrik, cek nada aman, repurpose ke
-              Threads/WhatsApp/Instagram, dan tipografi kustom per akun.
-            </p>
+          <main className="mx-auto grid max-w-[1040px] grid-cols-1 gap-4 px-3 pb-10 pt-4 sm:gap-6 sm:px-6 sm:pb-12 sm:pt-6 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="mono text-[10px] font-semibold uppercase tracking-widest text-[var(--accent)] sm:text-xs">
+                STUDIO ARTIKEL FACEBOOK
+              </p>
+              <h1 className="font-display mt-2 text-[22px] font-semibold leading-[1.14] text-[var(--ink)] sm:mt-2.5 sm:text-[34px]">
+                Ide mentah, jadi tulisan yang dibaca.
+              </h1>
+              <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-[var(--muted)] sm:mt-3 sm:text-[15px]">
+                Ubah satu kalimat ide menjadi draft artikel Facebook 300–500 kata
+                dengan Gemini, panel skor 6 metrik, cek nada aman, repurpose ke
+                Threads/WhatsApp/Instagram, dan tipografi kustom per akun.
+              </p>
 
-            <div className="mt-5 flex flex-wrap gap-2.5">
-              <Link
-                href="/login"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-1.5 text-sm font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] sm:min-h-[36px]"
-              >
-                <span>Masuk ke Workspace</span>
-                <ArrowRight size={15} />
-              </Link>
-              <Link
-                href="/register"
-                className="inline-flex min-h-[40px] items-center rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-1.5 text-sm font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:min-h-[36px]"
-              >
-                Daftar Akun Baru
-              </Link>
-            </div>
-          </div>
-
-          <div className="noria-card p-5 lg:col-span-5">
-            <p className="mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
-              PRINSIP PENULISAN
-            </p>
-            <blockquote className="quote mt-3 text-xl leading-snug text-[var(--ink)]">
-              “Tulisan yang paling sering dibaca bukan yang paling rumit
-              kalimatnya, melainkan yang terasa ditulis untuk satu orang.”
-            </blockquote>
-            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--line)] pt-4">
-              <div>
-                <p className="mono text-[11px] text-[var(--muted)]">TARGET KATA</p>
-                <p className="font-display mt-0.5 text-lg font-semibold">300–500</p>
-              </div>
-              <div>
-                <p className="mono text-[11px] text-[var(--muted)]">PENYIMPANAN</p>
-                <p className="font-display mt-0.5 text-lg font-semibold">Per Akun</p>
+              <div className="mt-4 flex flex-wrap gap-2 sm:mt-5 sm:gap-2.5">
+                <Link
+                  href="/login"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-[13px] font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] sm:gap-2 sm:rounded-xl sm:px-4 sm:text-sm"
+                >
+                  <span>Masuk ke Workspace</span>
+                  <ArrowRight size={14} />
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex min-h-[36px] items-center rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-[13px] font-semibold leading-tight text-[var(--ink)] hover:bg-[var(--surface-hover)] sm:rounded-xl sm:px-4 sm:text-sm"
+                >
+                  Daftar Akun Baru
+                </Link>
               </div>
             </div>
-          </div>
+
+            <div className="noria-card p-3.5 sm:p-5 lg:col-span-5">
+              <p className="mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)] sm:text-[11px]">
+                PRINSIP PENULISAN
+              </p>
+              <blockquote className="quote mt-2 text-base leading-snug text-[var(--ink)] sm:mt-3 sm:text-xl">
+                “Tulisan yang paling sering dibaca bukan yang paling rumit
+                kalimatnya, melainkan yang terasa ditulis untuk satu orang.”
+              </blockquote>
+              <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-[var(--line)] pt-3 sm:mt-4 sm:gap-3 sm:pt-4">
+                <div>
+                  <p className="mono text-[10px] text-[var(--muted)] sm:text-[11px]">TARGET KATA</p>
+                  <p className="font-display mt-0.5 text-base font-semibold sm:text-lg">300–500</p>
+                </div>
+                <div>
+                  <p className="mono text-[10px] text-[var(--muted)] sm:text-[11px]">PENYIMPANAN</p>
+                  <p className="font-display mt-0.5 text-base font-semibold sm:text-lg">Per Akun</p>
+                </div>
+              </div>
+            </div>
           </main>
         </PageTransition>
       </div>
@@ -289,7 +289,7 @@ export default function OverviewPage() {
       toast={toast}
     >
       {/* 4 Summary Cards */}
-      <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <section className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
         <StatCard
           index={0}
           label="Total Ide"
@@ -321,11 +321,11 @@ export default function OverviewPage() {
       </section>
 
       {/* 2 Columns Below: Left = Draft Terakhir, Right = Ide Terbaru + Quick Draft */}
-      <section className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <section className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 sm:gap-4 lg:grid-cols-12">
         {/* Left: Draft Terakhir */}
-        <div className="space-y-3 lg:col-span-7">
+        <div className="space-y-2.5 sm:space-y-3 lg:col-span-7">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+            <h2 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
               Draft Terakhir
             </h2>
             <Link
@@ -373,9 +373,9 @@ export default function OverviewPage() {
         </div>
 
         {/* Right: Ide Terbaru + Quick Create */}
-        <div className="space-y-3 lg:col-span-5">
+        <div className="space-y-2.5 sm:space-y-3 lg:col-span-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+            <h2 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
               Ide Terbaru
             </h2>
             <Link
@@ -386,12 +386,12 @@ export default function OverviewPage() {
             </Link>
           </div>
 
-          <form onSubmit={handleQuickCapture} className="noria-card p-4">
+          <form onSubmit={handleQuickCapture} className="noria-card p-3 sm:p-4">
             <label
               htmlFor="overview-quick-idea"
-              className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]"
+              className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ink)] sm:text-xs"
             >
-              <Sparkles size={14} className="text-[var(--accent)]" />
+              <Sparkles size={13} className="text-[var(--accent)]" />
               Catat Ide Cepat
             </label>
             <div className="mt-2 flex flex-col gap-2 sm:flex-row">
@@ -401,13 +401,13 @@ export default function OverviewPage() {
                 onChange={(e) => setQuickTitle(e.target.value)}
                 placeholder="Satu kalimat ide untuk artikel…"
                 maxLength={200}
-                className="h-11 min-w-0 flex-1 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--ink)] sm:h-10"
+                className="h-9 min-w-0 flex-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1.5 text-[13px] text-[var(--ink)] sm:h-10 sm:rounded-xl sm:px-3 sm:py-2 sm:text-sm"
               />
               <motion.button
                 whileTap={isFull ? { scale: 0.96 } : undefined}
                 type="submit"
                 disabled={isSavingIdea || !quickTitle.trim()}
-                className="min-h-[40px] shrink-0 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-55 sm:min-h-[36px]"
+                className="min-h-[36px] shrink-0 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-55 sm:rounded-xl sm:px-3.5 sm:text-sm"
               >
                 {isSavingIdea ? 'Menyimpan…' : 'Simpan'}
               </motion.button>
@@ -439,20 +439,20 @@ export default function OverviewPage() {
                           }
                         : { duration: 0.15 }
                   }
-                  className="noria-card noria-card-hover flex items-center justify-between gap-3 p-3.5"
+                  className="noria-card noria-card-hover flex items-center justify-between gap-2.5 p-3 sm:gap-3 sm:p-3.5"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="mono rounded-md border border-[var(--line)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--muted)]">
+                      <span className="mono rounded-md border border-[var(--line)] bg-[var(--bg)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted)] sm:px-2">
                         {idea.status}
                       </span>
                       {typeof idea.score === 'number' && (
-                        <span className="mono text-[11px] font-semibold text-[var(--accent)]">
+                        <span className="mono text-[10px] font-semibold text-[var(--accent)] sm:text-[11px]">
                           Skor {idea.score}
                         </span>
                       )}
                     </div>
-                    <h3 className="font-display mt-1 truncate text-[15px] font-semibold text-[var(--ink)]">
+                    <h3 className="font-display mt-1 truncate text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
                       {idea.title}
                     </h3>
                   </div>
@@ -460,7 +460,7 @@ export default function OverviewPage() {
                   <motion.div whileTap={isFull ? { scale: 0.96 } : undefined}>
                     <Link
                       href={`/tulis?ideaId=${encodeURIComponent(idea.id)}`}
-                      className="inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 text-xs font-semibold leading-tight text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-[28px]"
+                      className="inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1 text-[11px] font-semibold leading-tight text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] sm:px-2.5 sm:text-xs"
                     >
                       <span>Buat Draft</span>
                       <ArrowRight size={12} />
@@ -471,7 +471,7 @@ export default function OverviewPage() {
             </AnimatePresence>
 
             {filteredIdeas.length === 0 && (
-              <div className="noria-card p-4 text-center text-xs text-[var(--muted)]">
+              <div className="noria-card p-3 text-center text-xs text-[var(--muted)] sm:p-4">
                 Tidak ada ide yang cocok dengan pencarianmu.
               </div>
             )}

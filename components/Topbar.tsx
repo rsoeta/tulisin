@@ -58,15 +58,15 @@ export function Topbar({
 
   return (
     <header className="ios-glass sticky top-0 z-30 border-b border-[var(--line)]">
-      <div className="flex min-h-[56px] items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="flex min-h-[48px] items-center justify-between gap-2 px-3 py-1.5 sm:min-h-[56px] sm:gap-3 sm:px-6 sm:py-2 lg:px-8">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           <button
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Buka menu navigasi"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] md:hidden"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] md:hidden"
           >
-            <Menu size={18} />
+            <Menu size={16} />
           </button>
 
           <div className="min-w-0">
@@ -94,7 +94,7 @@ export function Topbar({
                     ease: iosEase,
                   }}
                 >
-                  <h1 className="font-display truncate text-base font-semibold text-[var(--ink)] sm:text-lg">
+                  <h1 className="font-display truncate text-[15px] font-semibold text-[var(--ink)] sm:text-lg">
                     {title}
                   </h1>
                   {subtitle && (
@@ -157,7 +157,7 @@ export function Topbar({
           <Link
             href="/pengaturan"
             title={`Pengaturan (${displayName})`}
-            className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--line)] bg-[var(--bg)]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--line)] bg-[var(--bg)] sm:h-9 sm:w-9"
           >
             {avatar ? (
               <img
@@ -176,11 +176,11 @@ export function Topbar({
       </div>
 
       {onSearchChange && (
-        <div className="border-t border-[var(--line)] px-4 py-2 sm:hidden">
+        <div className="border-t border-[var(--line)] px-3 py-1.5 sm:hidden">
           <form onSubmit={handleSearchSubmit} className="relative">
             <Search
-              size={15}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"
+              size={14}
+              className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
             />
             <label htmlFor="topbar-search-mobile" className="sr-only">
               Cari draft atau ide
@@ -191,7 +191,7 @@ export function Topbar({
               value={currentVal}
               onChange={(e) => handleSearchInput(e.target.value)}
               placeholder={searchPlaceholder}
-              className="h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] pl-9 pr-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] sm:h-10"
+              className="h-9 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] pl-8 pr-2.5 py-1.5 text-[13px] text-[var(--ink)] placeholder:text-[var(--muted)] sm:h-10"
             />
           </form>
         </div>

@@ -39,13 +39,13 @@ export function Repurpose({
           : repurposeData.instagram;
 
   return (
-    <section className="noria-card p-4 lg:p-5">
+    <section className="noria-card p-3 sm:p-4 lg:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="font-display text-[15px] font-semibold text-[var(--ink)]">
+          <h3 className="font-display text-[14px] font-semibold text-[var(--ink)] sm:text-[15px]">
             Repurpose Multi-Platform
           </h3>
-          <p className="text-xs text-[var(--muted)]">
+          <p className="text-[11px] text-[var(--muted)] sm:text-xs">
             Sesuaikan format ke kanal lain
           </p>
         </div>
@@ -55,14 +55,14 @@ export function Repurpose({
           type="button"
           disabled={isRepurposing || !content.trim()}
           onClick={onRegenerateRepurpose}
-          className="inline-flex min-h-[32px] items-center gap-1 rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-semibold leading-tight text-[var(--accent-soft-ink)] disabled:opacity-50 sm:min-h-[28px]"
+          className="inline-flex min-h-[28px] items-center gap-1 rounded-lg bg-[var(--accent-soft)] px-2 py-1 text-[11px] font-semibold leading-tight text-[var(--accent-soft-ink)] disabled:opacity-50 sm:px-2.5 sm:text-xs"
         >
           <Sparkles size={12} />
           {isRepurposing ? 'Membuat…' : 'Segarkan AI'}
         </motion.button>
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-1.5">
+      <div className="mt-2.5 flex flex-wrap gap-1 sm:mt-3 sm:gap-1.5">
         {PLATFORMS.map((item) => {
           const active = platform === item;
           return (
@@ -70,7 +70,7 @@ export function Repurpose({
               type="button"
               key={item}
               onClick={() => setPlatform(item)}
-              className={`relative min-h-[32px] rounded-lg px-2.5 py-1 text-xs font-semibold leading-tight transition-colors sm:min-h-[28px] ${
+              className={`relative min-h-[28px] rounded-lg px-2 py-1 text-[11px] font-semibold leading-tight transition-colors sm:px-2.5 sm:text-xs ${
                 active
                   ? 'text-[var(--accent-fg)]'
                   : 'border border-[var(--line)] bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--ink)]'
@@ -99,7 +99,7 @@ export function Repurpose({
           animate={{ opacity: 1, y: 0 }}
           exit={isOff ? undefined : { opacity: 0, y: -4 }}
           transition={{ duration: isOff ? 0 : 0.16, ease: iosEase }}
-          className="mt-3 min-h-[140px] whitespace-pre-wrap rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3 text-sm leading-relaxed text-[var(--ink)] [overflow-wrap:anywhere]"
+          className="mt-2.5 min-h-[120px] whitespace-pre-wrap rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2.5 text-[13px] leading-relaxed text-[var(--ink)] sm:mt-3 sm:min-h-[140px] sm:rounded-xl sm:p-3 sm:text-sm [overflow-wrap:anywhere]"
         >
           {previewText || 'Belum ada konten repurpose untuk platform ini.'}
         </motion.p>
@@ -109,7 +109,7 @@ export function Repurpose({
         whileTap={isFull ? { scale: 0.96 } : undefined}
         type="button"
         onClick={() => onCopyText(previewText, `Versi ${platform} tersalin.`)}
-        className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[var(--ink)] px-3.5 py-1.5 text-sm font-semibold leading-tight text-[var(--bg)] hover:opacity-90 sm:min-h-[36px]"
+        className="mt-2.5 inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[var(--ink)] px-3 py-1.5 text-[13px] font-semibold leading-tight text-[var(--bg)] hover:opacity-90 sm:mt-3 sm:rounded-xl sm:px-3.5 sm:text-sm"
       >
         <Copy size={14} /> Salin {platform}
       </motion.button>
